@@ -1,0 +1,40 @@
+<HTML><head><title>Formulário do site</title></head><body>
+<!-- Method = Metodo de envio das informações -->
+<!-- POST : "Camuflado", GET : "Vai junto com a URL" -->
+ <FORM METHOD="POST" ACTION="https://copafaceto.com.br/senac/acao.php"> <!-- as variáveis vão para um arquivo e este arquivo pode fazer N coisas  -->
+    <INPUT TYPE="HIDDEN" NAME="MAILTO" 
+    VALUE="email@dominioproprio.com.br"/> <!-- as tags INPUT são próprias da tag FORM, este email é o email de resposta -->
+    <INPUT TYPE="HIDDEN" NAME="SUBJECT" VALUE="Contato do site">
+    <INPUT TYPE="HIDDEN" NAME="PAGETO"
+    VALUE="http://sp.senac.br/obrigado.html">
+<!-- NAME = Variável de formulário -->
+Deixe seu nome:<INPUT TYPE="TEXT" Required NAME="Nome" SIZE="60"><BR>
+Deixe seu e-mail:<INPUT TYPE="email" NAME="Email" SIZE="60"><BR>
+Digite sua senha:<INPUT TYPE="PASSWORD" NAME="Senha" SIZE="10"
+MAXLENGTH="6"><BR> <!-- cada uma desses types tem suas características, ex: PASSAWORD tem como característica deixar a senha com bolinhas ou oculto, desse jeito validamos as informações no front mesmo 
+                    "Required = campo obrigatório", no "NAME" colocamos como queremos que as variáveis tenham, Ex: Nome(nome dado a variável)
+                    MAXLENGTH = número máximo de caracteres que este campo pode ter-->
+Insira a data do seu nascimento
+<input TYPE="date" name="dataNascimento"><br>
+Você gostou do site? <BR>
+<INPUT TYPE="RADIO" NAME="GOSTOU" VALUE="SIM" CHECKED> Sim <BR> <!-- RADIO = poder ter apenas uma escolha, tem a variável GOSTOU e ela vem atribuida com o valor SIM ou NÃO -->
+<INPUT TYPE="RADIO" NAME="GOSTOU" VALUE="NÃO" CHECKED> Não <BR>
+Quais os sites que você mais visita? <br>
+<INPUT TYPE="CHECKBOX" NAME="LINKS" VALUE="CADE" CHECKE>DUCKDUCKGO <!-- normalmente é opcional e pode não precisar deixer uma selecionada -->
+<INPUT TYPE="CHECKBOX" NAME="LINKS2" VALUE="YAHOO">Yahoo
+<INPUT TYPE="CHECKBOX" NAME="LINKS3" VALUE="GOOGLE">Google
+<INPUT TYPE="CHECKBOX" NAME="LINKS4" VALUE="ALTAVISTA">Alta visita
+<BR> <!-- Comentário -->
+    Qual o esporte que você mais gosta?
+<!-- atributo multiple para selecionar mais de uma opção -->
+<SELECT NAME="OPCOES"> <!-- Uma tag SELECT e vem com várias opções -->
+    <OPTION VALUE="NATACAO">Natação</OPTION>
+    <OPTION VALUE="FUTEBOL" SELECTED>Futebol</OPTION>
+    <OPTION VALUE="BASQUETE">Basquete</OPTION>
+</SELECT><BR><BR>Deixe seus comentários:<BR>
+<TEXTAREA NAME="COMENTARIOS" ROWS="5" COLS="30"> <!-- Uma caixinha de texto, podendo ter 5 linhas e 30 -->
+</TEXTAREA><BR><BR>
+<INPUT TYPE="SUBMIT" VALUE="Enviar">
+<INPUT TYPE="RESET" VALUE="Limpar"> <!-- Muito raro ter, mas é bom saber que temos essas opção -->
+</FORM></body></HTML>
+

@@ -1,0 +1,435 @@
+<!-- <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Site Volkswagen</title>
+<style>
+body {
+    margin: 0px;
+    font-family: Arial, sans-serif;
+}
+ 
+/* Barra azul principal */
+.topo {
+    background-color: #2b86db;
+    height: 70px;
+    width: 100%;
+    display: flex;                /* Ativa o Flexbox para separar esquerda da direita */
+    justify-content: space-between; /* Empurra logo para a esquerda e menu para a direita */
+    align-items: center;          /* Alinha tudo verticalmente no meio */
+    padding: 0 20px;              /* Espaço nas pontas da barra */
+    box-sizing: border-box;
+}
+ 
+/* Área do Logo (Esquerda) */
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+.logo-area img {
+    height: 40px; /* Tamanho do logo */
+}
+.logo-area span {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: 10px;
+    letter-spacing: 1px;
+}
+ 
+/* Área do Menu e Busca (Direita) */
+.menu-area {
+    display: flex;
+    flex-direction: column; /* Empilha a busca em cima e os links embaixo */
+    align-items: flex-end;  /* Alinha os dois blocos à direita */
+}
+ 
+/* Bloco da Busca (Texto + Quadrado Branco) */
+.busca {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px; /* Espaço antes dos links de baixo */
+}
+.label-busca {
+    color: white;
+    font-size: 14px;
+    margin-right: 8px; /* Afasta o texto "Buscar" do quadrado */
+}
+ 
+/* O SEGREDO: Essa caixinha finge ser o campo de texto, mas guarda o input e a lupa dentro */
+.caixa-pesquisa {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    width: 175px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+ 
+/* O campo onde o usuário digita (sem bordas para não quebrar o visual) */
+#campo-busca {
+    border: none;
+    outline: none;
+    width: 100%; /* Ocupa o espaço disponível na caixinha */
+    height: 100%;
+    font-size: 12px;
+}
+ 
+/* Estilo da sua imagem da lupa dentro do HTML */
+.icone-lupa {
+    width: 14px;  /* Largura da lupa */
+    height: 14px; /* Altura da lupa */
+    cursor: pointer;
+}
+ 
+/* Links do Menu */
+.menu-area ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+.menu-area ul li {
+    margin-left: 12px;
+}
+.menu-area ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+.menu-area ul li a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+ 
+    <div class="topo">
+        <div class="logo-area">
+            <img src="android-icon-48x48.png" alt="Logo VW">
+            <span>VOLKSWAGEN</span>
+        </div>
+ 
+        <div class="menu-area">
+           
+            <div class="busca">
+                <span class="label-busca">Buscar</span>
+               
+                <div class="caixa-pesquisa">
+                     <input type="text" id="campo-busca"> 
+                    <img src="imagens/lupa.png">
+                </div>
+            </div>
+           
+            <ul id="myLinks">
+                <li><a href="Buscar.html">Início</a></li>
+                <li><a href="Modelos.html">Modelos</a></li>
+                <li><a href="Equipes.html">Equipes</a></li>
+                <li><a href="Contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+<div class="meio"><img src="vw-destaque1.jpeg" WIDTH="100%">
+</div>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Atividade Site Volkswagen</title>
+    <style>
+        /* --- Configurações Gerais --- */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif; /* Fonte padrão mais limpa, similar à da VW */
+            background-color: #f4f4f4;
+        }
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        /* --- Cabeçalho (Topo) --- */
+        .topo {
+            background-color: #4D81BA;
+            height: 90px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between; /* Separa logo da busca/menu */
+            align-items: center;
+            padding: 0 40px;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .titulo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        /* Área de Busca e Menu juntas à direita */
+        .direita-topo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .buscar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .label-busca {
+            color: white;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        .buscar input {
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            outline: none;
+        }
+        .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+        .menu ul li a {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+        .menu ul li a:hover {
+            color: white;
+        }
+
+        /* --- Banner Principal --- */
+        .personalizar {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        .personalizar img {
+            width: 100%;
+            display: block; 
+        }
+        /* Efeito de vidro fumê */
+        .vidro {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px); /* Efeito opcional de desfoque moderno */
+            border-radius: 15px;
+            position: absolute;
+            top: 15%;
+            left: 5%;
+            padding: 30px 40px;
+            max-width: 450px;
+        }
+        .texto {
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 40px;
+            font-weight: bold;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        .botao-personalizar {
+            display: inline-block;
+            background-color: #192E43;
+            color: white;
+            padding: 10px 20px;
+            border: 1px solid #ffffff40;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .botao-personalizar:hover {
+            background-color: #254361;
+        }
+
+        /* --- Seção de Modelos (Três Cards) --- */
+        .anuncio {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+            background-color: white;
+        }
+        .lunc {
+            text-align: center;
+            width: 300px;
+        }
+        .lunc img {
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid #ddd;
+        }
+        .lunc span {
+            display: block;
+            margin-top: 15px;
+            font-size: 16px;
+            color: #555;
+            font-family: 'Courier New', Courier, monospace; /* Fonte estilo máquina de escrever do modelo original */
+        }
+        /* Destaque azul para o item selecionado/pré-venda */
+        .lunc.destaque {
+            border: 3px solid #3182ce;
+            padding: 5px;
+        }
+
+        /* --- Seção Corporativa --- */
+        .vendas {
+            width: 100%;
+        }
+        .vendas img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- Seção de Vantagens (Rodapé Inferior) --- */
+        .vantagens {
+            background-color: #eeeeee;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 50px 20px;
+        }
+        .serv {
+            text-align: center;
+            width: 250px;
+        }
+        .serv img {
+            width: 80px; /* Reduzi o tamanho dos ícones para ficarem proporcionais */
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .serv .titulo-serv {
+            font-weight: bold; 
+            font-size: 16px;
+            color: #333;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .serv p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+            margin: 5px 0;
+        }
+        .serv .link-saiba {
+            color: #0088cc;
+            font-size: 13px;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* --- Rodapé Azul Escuro --- */
+        .rodape {
+            background-color: #192E43;
+            height: 60px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo">
+        <div class="logo-box">
+            <img src="imagens/volkswagen-car-logo-png-brand-image-0.png" width="50px" alt="Logo VW">
+            <div class="titulo">VOLKSWAGEN</div>
+        </div>
+        
+        <div class="direita-topo">
+            <div class="buscar">
+                <span class="label-busca">Buscar</span>
+                <input type="text">
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="volkswagen.html">Início</a></li>
+                    <li><a href="modelos.html">Modelos</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="contatoVW.html">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="personalizar">
+        <img src="imagens/vw-destaque2.jpg" alt="Banner VW">
+        <div class="vidro">
+            <div class="texto">
+                POTÊNCIA<br>
+                ESTILO<br>
+                SEGURANÇA
+            </div>
+            <a href="#" class="botao-personalizar">Personalize seu VOLKSWAGEN</a>
+        </div>
+    </div>
+
+    <div class="anuncio">
+        <div class="lunc destaque">
+            <img src="imagens/t-cross.png" alt="T-Cross">
+            <span>Pré-Venda T-Cross</span>
+        </div>
+        <div class="lunc">
+            <img src="imagens/polo.png" alt="Polo">
+            <span>Novo Polo Beats</span>
+        </div>
+        <div class="lunc">
+            <img src="imagens/passat.png" alt="Passat">
+            <span>Novo Passat</span>
+        </div>
+    </div>
+
+    <div class="vendas">
+        <img src="imagens/fundo-corp.jpg" alt="Vendas Corporativas">
+    </div>
+
+    <div class="vantagens">
+        <div class="serv">
+            <img src="imagens/revisao.png" alt="Revisão">
+            <span class="titulo-serv">Revisão Volkswagen</span>
+            <p>Mantenha seu Volkswagen sempre como novo.</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a>
+        </div>
+        <div class="serv">
+            <img src="imagens/financial.png" alt="Financial Services">
+            <span class="titulo-serv">Volkswagen Financial Services</span>
+            <p>Descubra os benefícios nos investimentos Volkswagen.</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a>
+        </div>
+        <div class="serv">
+            <img src="imagens/itaucard.png" alt="Itaucard">
+            <span class="titulo-serv">Volkswagen Itaucard</span>
+            <p>Adquira já o seu e acumule vantagens!</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a>
+        </div>
+    </div>
+
+    <div class="rodape"></div>
+
+</body>
+</html>

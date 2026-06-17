@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Operadores - Lógica de Programação com JavaScript</title>
+</head>
+<body>
+<h1>Operadores - Lógica de Programação com JavaScript</h1>
+<h2>Operadores Aritméticos</h2>
+<p>Realizam as operações básicas de matemática</p>
++ Adição<br>- Subtração<br>* Multiplicação<br>/ Divisão<br>**
+Exponenciação<br>% Módulo (resto da divisão)<br>++ Incremento<br>
+-- Decremento<br><br>Exemplos:<br>
+<script>
+//Incremento a++;//Decremento b--;
+var a = 3;
+var b = 3;
+var c = a ** b;
+a++;b--;
+document.write("Resultado:"+c+"<br>");
+console.log("VariavelA:"+a);console.log("VariavelB:"+b);
+document.write("VariavelA:"+a+"<br>");
+document.write("VariavelB:"+b+"<br>");
+</script>
+
+<h2>Operadores de Atribuição</h2>
+<p>Atribuem um valor do operando à esquerda baseado no valor do operado à direita</p>
+= Atribuição<br>
++= Atribuição de soma<br>
+-= Atribuição de subtração<br>
+*= Atribuição de multiplicação<br>
+/= Atribuição de divisão<br>
+%= Atribuição de resto<br><br>
+Exemplo:<br>
+<script>
+var a = 6;
+var b = 4;
+a += b;
+document.write(a+"<br>");
+a -= b;
+document.write(a+"<br>");
+a *= b;
+document.write(a+"<br>");
+</script>
+
+<h2>Precedência de Operadores Aritméticos</h2>
+Parênteses<br>
+Exponenciação<br>
+Multiplicaçâo<br>
+Divisão<br>
+Adição<br>
+Subtração<br>
+Obs.: Exceção à regra quando */ juntos, resolva o que vier primeiro.<br><br>
+Exemplos:<br>
+7 + 2 * 3 =
+<script>
+var precedente = 7 + 2 * 3;
+document.write(precedente+"<br>");
+var precedente = (7 + 2) * 3;
+document.write(precedente+"<br>");
+var precedente = (7 + 2) * 3 / 2 + 6 - 8 + (1 + 1);
+document.write(precedente+"<br>");
+</script>
+
+<h2>Operadores de Comparação ou Relacionais</h2>
+<p>Compara dois valores e retorna um valor Boleano como verdadeiro(true) ou falso(false)</p>
+> Maior que<br>
+< Menor que<br>
+>= Maior ou igual a<br>
+<= Menor ou igual a<br>
+== Igual a<br>
+=== Igual a "Valor e tipo"<br>
+!= Diferente de<br><br>
+Em outras liguagens:<br>
+! Negação<br>
+!== Diferente "valor e tipo"<br><br>
+Exemplos:<br>
+10 == 10<br>
+var saldo (string) = 10<br>
+var conta (float) = 10<br>
+saldo === conta ? falso
+<script>
+document.write(10 == 10);
+</script>
+
+<h2>Operadores Lógicos</h2>
+&& AND Operador retorna verdadeiro somente se ambos os operadores forem verdadeiros.<br>
+|| OR Operador retorna verdadeiro se um dos dois operandos forem verdadeiros.<br>
+! NOT Operador de negação é um operando unário, ou seja, opera sobre apenas um operando. Ele nega e inverte o valor lógico do operando.<br>
+Obs. Tecla Pipeline | ou Shift +\ ou Alt + 124
+
+<h2>Precedência de Operadores Lógicos</h2>
+! NOT<br>
+&& AND<br>
+|| OR<br><br>
+
+if ((x ==1) && (y ==2)) { continue; } else { break; } <br>
+if ((x ==1) || (y ==2)) { continue; } else { break; } <br>
+if (!x == false) { x == true; } else { break; } //Ativo de um cadastro
+
+<h2>Operador vírgula</h2>
+, Vírgula<br>
+A vírgula em JavaScript é usada para denotar "explodir ou separar" uma lista de valores. Ela pode ser usada para declarar Variável Composta ou Vetor: <br>
+var x, y, z;<br>
+Para denotar elementos de uma lista:<br>
+var lista = [0, 1, 2, 3];<br><br>
+Exemplo:<br>
+<script>
+var lista = [10, 20, 30, 40, 50];
+document.write(lista+"<br>");
+document.write(lista[0]+"<br>");
+document.write(lista[1]+"<br>");
+document.write(lista[2]+"<br>");
+document.write(lista[3]+"<br>");
+
+Lista = [120, 220, 230, 240]; //erro, pois tem duas variavéis de lista no mesmo script
+
+</script>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+ 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ 
+ 
+<title>Volkswagen</title>
+ 
+ 
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+ 
+.topo {
+    background-color: #0d5c8b;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: white;
+   
+}
+.topo img {
+    height: 50px;
+}
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size:35px;
+   
+   
+}
+ 
+.topo input {
+    padding: 5px;
+}
+ 
+ 
+.menu {
+    background-color: #1b7db3;
+}
+ 
+ 
+.menu ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+ 
+ 
+.menu ul li {
+    padding: 15px;
+    flex: 1;
+    text-align: center;
+}
+ 
+ 
+.menu ul li a {
+    color: white;
+    text-decoration: none;
+}
+ 
+ 
+.menu ul li:hover {
+    background-color: #145d87;
+}
+ 
+ 
+.banner {
+    background-image: url("vw-destaque1.jpeg");
+    background-size: cover;
+    height: 600px;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+ 
+ 
+.banner-texto {
+    background-color: #00000080;
+    padding: 20px;
+    margin-left: 50px;
+}
+ 
+ 
+.botao {
+    background-color: #1b7db3;
+    padding: 10px 15px;
+    display: inline-block;
+    margin-top: 10px;
+    color: white;
+}
+ 
+ 
+.carros {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+ 
+ 
+.card {
+    text-align: center;
+}
+ 
+ 
+.card img {
+    width: 250px;
+}
+ 
+ 
+.faixa {
+    background-image: url(fundo-corp.jpg);
+    background-size: cover;
+    height: 250px;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+}
+ 
+ 
+.servicos {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+    background-color: #eee;
+}
+ 
+ 
+.servico {
+    width: 200px;
+    text-align: center;
+}
+ 
+ 
+ 
+.baixo {
+    background-color: #002c44;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+ 
+ 
+ 
+@media (max-width:756px) {
+    .menu ul {
+        display: none;
+        flex-direction: column;
+    }
+ 
+ 
+    .menu ul li {
+        border-top: 1px solid white;
+    }
+ 
+ 
+    .carros, .servicos {
+        flex-direction: column;
+        align-items: center;
+    }
+ 
+ 
+    .fa {
+        display: block;
+        font-size: 30px;
+        padding: 10px;
+        cursor: pointer;
+    }
+}
+ 
+ 
+@media (min-width:756px) {
+    .fa {
+        display: none;
+    }
+}
+</style>
+</head>
+ 
+ 
+<body>
+<div class="topo">
+    <div class="logo-area">
+        <img src="logo.png">
+        <span>Volkswagen</span>
+    </div>
+    <input type="text" placeholder="Buscar">
+</div>
+ 
+ 
+<div class="menu">
+    <ul id="menuLinks">
+        <li><a href="#">Início</a></li>
+        <li><a href="#">Modelos</a></li>
+        <li><a href="#">Equipe</a></li>
+        <li><a href="#">Contato</a></li>
+    </ul>
+    <i class="fa fa-bars" onclick="menuMobile()"></i>
+</div>
+ 
+ 
+<div class="banner">
+    <div class="banner-texto">
+        <h1>POTÊNCIA<br>ESTILO<br>SEGURANÇA</h1>
+        <div class="botao">Personalize seu Volkswagen</div>
+    </div>
+</div>
+ 
+ 
+<div class="carros">
+    <div class="card">
+        <img src="t-cross.jpg">
+        <p>Pré-Venda T-Cross</p>
+    </div>
+ 
+ 
+    <div class="card">
+        <img src="polo.jpg">
+        <p>Novo Polo Beats</p>
+    </div>
+ 
+ 
+    <div class="card">
+        <img src="passat.jpg">
+        <p>Novo Passat</p>
+    </div>
+</div>
+ 
+<div class="faixa">
+    <div>
+        <h2>Vendas Corporativas</h2>
+        <p>PcD, Taxista, MEI e mais</p>
+        <div class="botao">Conheça as ofertas
+        </div>
+    </div>
+</div>
+ 
+ 
+<div class="servicos">
+    <div class="servico">
+        <img src="revisao.png" width="100%">
+        <h3>Revisão Volkswagen</h3>
+        <p>Mantenha seu carro novo</p>
+    </div>
+ 
+ 
+    <div class="servico">
+        <img src="financial.png" width="100%">
+        <h3>Financial Services</h3>
+        <p>Benefícios exclusivos</p>
+    </div>
+ 
+ 
+    <div class="servico">
+        <img src="itaucard.png" width="100%">
+        <h3>Volkswagen Itaucard</h3>
+        <p>Acumule vantagens</p>
+    </div>
+</div>
+ 
+ 
+ 
+<div class="baixo">
+    Desenvolvido por Ruan Toledo
+</div>
+ 
+<script>
+function menuMobile() {
+    var x = document.getElementById("menuLinks");
+    if (x.style.display === "block") {
+        x.style.display = "none";
+    } else {
+        x.style.display = "block";
+    }
+}
+</script>
+ 
+</body>
+</html>
+ 

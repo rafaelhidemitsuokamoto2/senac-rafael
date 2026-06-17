@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Atividade Site teste</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+a {
+    text-decoration: none;
+    font-family: 'Times New Roman', Times, serif;
+    color: rgb(255, 255, 255);
+}
+
+/* Área do Topo */
+.topo {
+    background-color: #4D81BA;
+    min-height: 80px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    position: relative;
+    flex-wrap: wrap;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.logo img {
+    width: 60px;
+    height: auto;
+}
+.titulo {
+    color: white;
+    font-size: clamp(24px, 4vw, 40px);
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+
+/* Direita Topo (Busca e Menu) */
+.direita-topo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+.buscar {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.buscar span {
+    color: white;
+    font-size: 14px;
+    margin-right: 5px;
+}
+.buscar input {
+    border: none;
+    border-radius: 4px;
+    padding: 6px 30px 6px 8px;
+    outline: none;
+    width: 180px;
+}
+.buscar img {
+    position: absolute;
+    right: 10px;
+    width: 12px;
+    pointer-events: none;
+}
+
+/* Menu de Navegação */
+.menu {
+    display: flex;
+    align-items: center;
+}
+.menu ul {
+    list-style-type: none;
+    font-size: 16px;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+.menu ul li a {
+    padding: 10px 15px;
+    text-transform: uppercase;
+    display: block;
+    transition: background 0.2s;
+}
+.menu ul li a:hover {
+    background-color: #192E43;
+    color: white;
+}
+.icon {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Banner Principal */
+.banner {
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('imagens/vw-destaque2.jpg') center/cover no-repeat;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.vidro {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 800px;
+    border-radius: 30px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.texto {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.texto span {
+    font-size: clamp(32px, 6vw, 64px);
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+.botao-personalizar {
+    background-color: #192E43;
+    color: white;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: clamp(16px, 2vw, 20px);
+    display: inline-block;
+    transition: 0.3s;
+}
+.botao-personalizar:hover {
+    background: white;
+    color: #192E43;
+}
+
+/* Seção Anúncios / Modelos */
+.anuncio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+.lunc {
+    text-align: center;
+    padding: 30px 20px;
+    background: #fcfcfc;
+    border-radius: 8px;
+    transition: 0.3s;   
+}
+.lunc img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}
+.lunc span {
+    display: block;
+    margin-top: 15px;
+    font-size: 22px;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+}
+.lunc:hover {
+    color: white;
+    background: #468bd4;
+    transform: translateY(-5px);
+}
+.lunc:hover span {
+    color: white;
+}
+
+/* Seção Vendas Corporativas */
+.vendas {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('imagens/fundo-corp.jpg') center/cover no-repeat;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+}
+.vendas-conteudo {
+    max-width: 800px;
+    width: 100%;
+}
+.vendas h4 {
+    color: white;
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 0 0 15px 0;
+}
+.vendas span {
+    color: white;
+    font-size: clamp(18px, 3vw, 24px);
+    display: block;
+    margin-bottom: 25px;
+}
+.conheca {
+    padding: 15px 30px;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(358deg, #4a7fb5 0%, #2b476c 100%);
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.conheca:hover {
+    background: white;
+    color: #2b476c;
+}
+
+/* Seção Serviços / Vantagens */
+.vantagens {
+    background-color: #EDEBE1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    max-width: 100%;
+    padding: 60px 40px;
+    justify-items: center;
+}
+.serv {
+    text-align: center;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.serv img {
+    width: 160px;
+    height: auto;
+    margin-bottom: 15px;
+}
+.serv span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #192E43;
+}
+.serv p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.4;
+}
+.serv .link-saiba {
+    color: #0088cc;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: #192E43;
+    height: 80px;
+    width: 100%;
+}
+
+/* Regras de Responsividade (Media Queries) */
+@media (max-width: 768px) {
+    .topo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .direita-topo {
+        align-items: stretch;
+    }
+    .buscar {
+        justify-content: space-between;
+    }
+    .buscar input {
+        width: 100%;
+        flex-grow: 1;
+    }
+    .menu {
+        position: relative;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    /* Menu lateral/lista mobile escondido por padrão */
+    .menu ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        background-color: #2b476c;
+        z-index: 999;
+        border-radius: 4px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        gap: 0;
+    }
+    .menu ul li {
+        width: 100%;
+    }
+    .menu ul li a {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .icon {
+        display: block; /* Mostra o ícone de engrenagem/hambúrguer no mobile */
+    }
+}
+</style>
+</head>
+<body>
+
+    <div class="topo">
+        <div class="logo">
+            <img src="imagens/volkswagen-car-logo-png-brand-image-0.png" alt="Logo VW">
+            <div class="titulo">VOLKSWAGEN</div>
+        </div>
+
+        <div class="direita-topo">
+            <div class="buscar">
+                <span>Buscar: </span>
+                <input type="text">
+                <img src="imagens/lupa.png" alt="Lupa">
+            </div>
+            <div class="menu">
+                <ul id="myLinks">
+                    <li><a href="volkswagen.html">Início</a></li>
+                    <li><a href="modelos.html">Modelos</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="contatoVW.html">Contato</a></li>
+                </ul>
+                <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                    <i class="fa fa-bars"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="vidro">
+            <div class="texto">
+                <span>POTÊNCIA</span>
+                <span>ESTILO</span>
+                <span>SEGURANÇA</span>
+            </div>
+            <div class="botao">
+                <a href="#" class="botao-personalizar">Personalize seu VOLKSWAGEN</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="anuncio">
+        <div class="lunc">
+            <img src="imagens/t-cross.png" alt="T-Cross">
+            <span>Pré-venda T-cross</span>
+        </div>
+        <div class="lunc">
+            <img src="imagens/polo.png" alt="Polo">
+            <span>Novo polo beats</span>
+        </div>
+        <div class="lunc">
+            <img src="imagens/passat.png" alt="Passat">
+            <span>Novo passat</span>
+        </div>
+    </div>
+
+    <div class="vendas">
+        <div class="vendas-conteudo">
+            <h4>Vendas Corporativas</h4>
+            <span>PcD, Taxistas, Produtor Rural, MEI e demais segmentos</span>
+            <button class="conheca">Conheça as ofertas</button>
+        </div>
+    </div>
+
+    <div class="vantagens">
+        <div class="serv">
+            <img src="imagens/revisao.png" alt="Revisão">
+            <span>Revisão<br>VOLKSWAGEN</span>
+            <p>Mantenha seu VOLKSWAGEN sempre como novo.</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a> 
+        </div>
+        <div class="serv">
+            <img src="imagens/financial.png" alt="Financial">
+            <span>VOLKSWAGEN Financial Services</span>
+            <p>Descubra os benefícios nos investimentos VOLKSWAGEN.</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a>
+        </div>
+        <div class="serv">
+            <img src="imagens/itaucard.png" alt="Itaucard">
+            <span>VOLKSWAGEN Itaucard</span>
+            <p>Adquira já o seu e acumule vantagens!</p>
+            <a href="#" class="link-saiba">➔ Clique saiba mais</a>
+        </div>
+    </div>
+
+    <div class="rodape"></div>
+
+<script>
+    function myFunction() {
+        var x = document.getElementById("myLinks");
+        if (x.style.display === "flex") {
+            x.style.display = "none";
+        } else {
+            x.style.display = "flex";
+        }
+    }
+    
+    // Corrige o comportamento do menu se a janela for redimensionada de mobile para desktop
+    window.addEventListener('resize', function() {
+        var x = document.getElementById("myLinks");
+        if (window.innerWidth > 768) {
+            x.style.display = "flex";
+        } else {
+            x.style.display = "none";
+        }
+    });
+</script>
+</body>
+</html>

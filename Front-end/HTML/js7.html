@@ -1,0 +1,293 @@
+<!-- <!DOCTYPE html><html lang="pt-br"><head>   
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>    
+    <script>
+$(document).ready(function(){
+    $("#esquerda").click(function(){
+   $("div").animate({left: "-=250px"});
+    });
+    $("#direita").click(function(){
+  $("div").animate({left: "+=250px"});
+    });
+    $("#subir").click(function(){
+   $("div").animate({top: "-=250px"});
+    });
+    $("#descer").click(function(){
+   $("div").animate({top: "+=250px"});
+    });
+});
+    </script> </head><body>
+    <button id="direita">Direita</button>
+    <button id="esquerda">Esquerda</button>
+    <button id="subir">Subir</button>
+    <button id="descer">Descer</button>
+    <div style="background: white;height: 100px;width: 100px;position: absolute;">
+        <IMG SRC="imagens/cat-meme-wave-emoji.gif">
+    </div>
+</body></html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game com jQuery</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <style>
+        body { background: #222; display: flex; flex-direction: column; align-items: center; color: white; font-family: sans-serif; }
+        #game-container { width: 400px; height: 400px; border: 5px solid #555; position: relative; background: #000; overflow: hidden; }
+        #snake { width: 20px; height: 20px; position: absolute; }
+        .food { width: 20px; height: 20px; background: red; position: absolute; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+    <h2>Use as Setas do Teclado para Jogar!</h2>
+    <div id="game-container">
+        <div id="snake" style="left: 0px; top: 0px;">
+            <img src="imagens/cat-meme-wave-emoji.gif" width="20" height="20">
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function(){
+        let snake = $("#snake");
+        let x = 0;
+        let y = 0;
+        let direction = "right";
+        let speed = 100; // Velocidade em milisegundos
+
+        // Detecta as teclas pressionadas
+        $(document).keydown(function(e) {
+            if (e.which == 37 && direction != "right") direction = "left";
+            if (e.which == 38 && direction != "down")  direction = "up";
+            if (e.which == 39 && direction != "left")  direction = "right";
+            if (e.which == 40 && direction != "up")    direction = "down";
+        });
+
+        // Função principal de movimento
+        function moveSnake() {
+            if (direction == "right") x += 20;
+            if (direction == "left")  x -= 20;
+            if (direction == "up")    y -= 20;
+            if (direction == "down")  y += 20;
+
+            // Lógica para atravessar paredes ou morrer (aqui ela atravessa)
+            if (x >= 400) x = 0;
+            if (x < 0) x = 380;
+            if (y >= 400) y = 0;
+            if (y < 0) y = 380;
+
+            // Atualiza a posição visualmente sem animação lenta para ser fluido
+            snake.css({ left: x + 'px', top: y + 'px' });
+        }
+
+        // Inicia o loop do jogo
+        setInterval(moveSnake, speed);
+    });
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game Ultra - Chips Edition</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <style>
+        body { background: #121212; display: flex; flex-direction: column; align-items: center; color: white; font-family: sans-serif; overflow: hidden; }
+        #game-container { position: relative; margin-top: 20px; }
+        
+        #canvas { 
+            width: 600px; height: 600px; 
+            background-image: url('fundo-espaco.jpg'); 
+            background-size: cover;
+            background-position: center;
+            border: 10px solid #333; position: relative;
+        }
+
+        .snake { width: 20px; height: 20px; background: #d4eedf; position: absolute; box-sizing: border-box; border: 1px solid #000; }
+        
+        #food { width: 20px; height: 20px; position: absolute; }
+        #food img { width: 100%; height: 100%; display: block; }
+        
+        #score-board { font-size: 24px; margin: 15px; font-weight: bold; color: #f1c40f; text-align: center; }
+        
+        #overlay {
+            display: flex; position: absolute; top: 0; left: 0; width: 600px; height: 600px;
+            background: rgba(0,0,0,0.8); flex-direction: column; justify-content: center;
+            align-items: center; z-index: 100;
+        }
+
+        /* Camada para a imagem "dawm" */
+        #flash-overlay {
+            display: none; position: absolute; top: 0; left: 0; width: 600px; height: 600px;
+            z-index: 200; pointer-events: none;
+        }
+        #flash-overlay img { width: 100%; height: 100%; object-fit: cover; }
+        
+        button {
+            padding: 15px 30px; font-size: 20px; cursor: pointer; background: #2ecc71;
+            border: none; color: white; font-weight: bold; border-radius: 5px; transition: 0.2s;
+            margin-top: 20px;
+        }
+        button:hover { background: #27ae60; transform: scale(1.05); }
+        .record-text { color: #e67e22; font-size: 18px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="score-board">
+        <div>Batatas: 0 | Velocidade: 1.0x</div>
+        <div class="record-text">Recorde: <span id="high-score">0</span></div>
+    </div>
+    
+    <div id="game-container">
+        <div id="canvas"></div>
+        
+        <div id="flash-overlay">
+            <img src="imagens/dawm.jpg" alt="dawm">
+        </div>
+
+        <div id="overlay">
+            <h1 id="status-title" style="color: #2ecc71;">SNAKE GAME</h1>
+            <p id="final-score" style="font-size: 20px; margin-bottom: 5px;"></p>
+            <p id="new-record-msg" style="color: #f1c40f; font-weight: bold; display: none;">🏆 NOVO RECORDE! 🏆</p>
+            <button id="start-btn">Começar Jogo</button>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function(){
+        const size = 20;
+        const canvasSize = 600;
+        let snake, direction, food, score, speed, gameLoop;
+
+        const biteSound = new Audio("audio/freesound_community-bite-potato-chips-83946.mp3"); 
+        const loseSound = new Audio("audio/peido-eco.mp3"); 
+        
+        let highScore = localStorage.getItem("snakeHighScore") || 0;
+        $("#high-score").text(highScore);
+
+        function initGame() {
+            snake = [{x: 300, y: 300}, {x: 280, y: 300}, {x: 260, y: 300}];
+            direction = "right";
+            score = 0;
+            speed = 120;
+            updateScoreText();
+            $("#overlay").hide();
+            $("#flash-overlay").hide();
+            $("#new-record-msg").hide();
+            generateFood();
+            runLoop();
+        }
+
+        function generateFood() {
+            food = {
+                x: Math.floor(Math.random() * (canvasSize / size)) * size,
+                y: Math.floor(Math.random() * (canvasSize / size)) * size
+            };
+        }
+
+        function draw() {
+            $("#canvas").find(".snake, #food").remove();
+            
+            $("#canvas").append(`
+                <div id="food" style="left:${food.x}px; top:${food.y}px">
+                    <img src="imagens/chips-potato-chips.gif" alt="comida">
+                </div>
+            `);
+            
+            snake.forEach((part, index) => {
+                let html = `<div class="snake" style="left:${part.x}px; top:${part.y}px; ${index === 0 ? 'background:#27ae60;' : ''}">`;
+                if(index === 0) html += `<img src="imagens/cat-meme-wave-emoji.gif" width="20" height="20" style="display:block">`;
+                html += `</div>`;
+                $("#canvas").append(html);
+            });
+        }
+
+        function showDawmFlash() {
+            $("#flash-overlay").fadeIn(100).fadeOut(500);
+        }
+
+        function update() {
+            let head = {x: snake[0].x, y: snake[0].y};
+
+            if (direction === "right") head.x += size;
+            if (direction === "left")  head.x -= size;
+            if (direction === "up")    head.y -= size;
+            if (direction === "down")  head.y += size;
+
+            if (head.x < 0 || head.x >= canvasSize || head.y < 0 || head.y >= canvasSize || 
+                snake.some(p => p.x === head.x && p.y === head.y)) {
+                return gameOver();
+            }
+
+            snake.unshift(head);
+
+            if (head.x === food.x && head.y === food.y) {
+                score += 1;
+                biteSound.currentTime = 0; 
+                biteSound.play();
+
+                // Lógica do brilho a cada 50 batatas
+                if (score > 0 && score % 20 === 0) {
+                    showDawmFlash();
+                }
+
+                generateFood();
+                increaseSpeed();
+            } else {
+                snake.pop();
+            }
+            draw();
+        }
+
+        function updateScoreText() {
+            let velDisplay = (120 / speed).toFixed(1);
+            $("#score-board div:first-child").text(`Batatas: ${score} | Velocidade: ${velDisplay}x`);
+        }
+
+        function increaseSpeed() {
+            clearInterval(gameLoop);
+            speed = Math.max(40, 120 - (score * 2)); 
+            updateScoreText();
+            runLoop();
+        }
+
+        function runLoop() {
+            gameLoop = setInterval(update, speed);
+        }
+
+        function gameOver() {
+            clearInterval(gameLoop);
+            loseSound.currentTime = 0;
+            loseSound.play();
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem("snakeHighScore", highScore);
+                $("#high-score").text(highScore);
+                $("#new-record-msg").show();
+            }
+            $("#status-title").text("GAME OVER").css("color", "#e74c3c");
+            $("#final-score").text("Total de batatas: " + score);
+            $("#start-btn").text("Jogar Novamente");
+            $("#overlay").css("display", "flex");
+        }
+
+        $(document).keydown(function(e){
+            const keys = {37: "left", 38: "up", 39: "right", 40: "down"};
+            let newDir = keys[e.which];
+            if (newDir) {
+                if (newDir === "left" && direction !== "right") direction = "left";
+                if (newDir === "up" && direction !== "down") direction = "up";
+                if (newDir === "right" && direction !== "left") direction = "right";
+                if (newDir === "down" && direction !== "up") direction = "down";
+            }
+        });
+
+        $("#start-btn").click(initGame);
+    });
+    </script>
+</body>
+</html>

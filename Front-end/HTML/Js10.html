@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Funcão - Lógica de Programação com JavaScript</title>
+</head>
+<body>
+<h1>Função - Lógica de Programação com JavaScript</h1>
+<div id="output"></div> 
+<script>
+var output = document.querySelector("#output"); //#output vem do id="output", # -> relacionado ao id //relacionado a uma divisão, criar uma estrutura dentro da div, separação de elementos
+						// na página inteira não pode ter um id com o mesmo nome, se não der errado, vai pegar o último id que está relacionada a esse mesmo nome
+var mensagem = "";
+for(var i = 0; i <= 1001; i++){ //enquanto o i for igual a 0 e menor ou igual a 1001, incremente mais 1
+mensagem += "i: " + i + "<br>";
+}
+output.innerHTML = mensagem; //pegar tudo que é html dentro da div, cria primeiro a mensagem para depois colocar na div
+</script>
+</body>
+</html>

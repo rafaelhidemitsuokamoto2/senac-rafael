@@ -1,0 +1,45 @@
+<!doctype html> (html 5)
+<html><head><meta charset="utf-8">
+<title>CÁLCULO DE IPVA</title>
+</head>
+<body>
+<h1>CÁLCULO DE IPVA</h1>
+
+
+<script>
+var nome = (prompt("Qual o seu nome?" ));
+var modelo = (prompt("Qual o modelo do seu carro?"));
+var ano = parseFloat(prompt("Qual o ano do modelo do seu carro?"));
+var valor = parseFloat(prompt("Qual o valor do seu carro?"));
+
+var ipva = valor * 4
+
+//function parcela = 
+//Rafael, Matheus Oliveira e Ruan
+function escreve(){
+var output = document.querySelector("#output");
+output.innerHTML = parcela;
+}
+
+function avistaJaneiro(){
+var parcelaJ = valor * 3; 
+escreve();
+}
+
+document.write("Olá  " + nome + ", o IPVA do seu veículo " + modelo + ", no valor de " + valor + ", é de " + ipva);
+
+</script>
+
+<br>
+<br>
+
+<button onclick="avistaJaneiro()">Pagamento a vista de Janeiro</button>
+<div id="output"></div>
+
+Valor
+
+
+
+
+
+</body></html>
