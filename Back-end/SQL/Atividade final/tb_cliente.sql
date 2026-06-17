@@ -1,0 +1,15 @@
+USE concenssionaria;
+GO
+
+CREATE TABLE tb_cliente (
+idCliente	INT	PRIMARY KEY IDENTITY(1,1),
+nome		VARCHAR(255) NOT NULL,
+cpf			VARCHAR(11) NOT NULL,
+telefone	VARCHAR(11) NOT NULL,
+email		VARCHAR(255) NOT NULL,
+cidade		VARCHAR(60) NOT NULL,
+criado_em	DATETIME DEFAULT GETDATE(),
+ativo		TINYINT
+
+);
+GO

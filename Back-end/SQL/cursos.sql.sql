@@ -1,0 +1,64 @@
+USE rafael;
+GO
+
+CREATE TABLE cursos (
+id INT PRIMARY KEY,
+titulo VARCHAR(50) NOT NULL,
+descricao TEXT NOT NULL,
+area VARCHAR(24) NOT NULL,
+publicoAlvo VARCHAR(50) NOT NULL,
+preRequisito VARCHAR(120) NOT NULL,
+horarioDisponivel VARCHAR(68) NOT NULL,
+tipoCurso VARCHAR(30) NOT NULL,
+vagas INT,
+certificado VARCHAR(70) NOT NULL,
+investimento FLOAT NOT NULL,
+youtube VARCHAR NOT NULL,
+ativo TINYINT,
+dataDeCadastro DATETIME DEFAULT GETDATE(),
+);
+
+CREATE TABLE contato (
+id	INT	PRIMARY KEY,
+nome	VARCHAR	NOT NULL,
+email	VARCHAR	NOT NULL,
+telefone	VARCHAR	NULL,
+assunto	VARCHAR	NOT NULL,
+mensagem	VARCHAR	NOT NULL,
+idCurso	INT	NULL,
+dataDeCadastro	DATETIME DEFAULT GETDATE(),
+);
+
+CREATE TABLE cliente (
+id	INT	PRIMARY KEY,
+nome	VARCHAR	NOT NULL,
+email	VARCHAR	NOT NULL,
+telefone	VARCHAR	NULL,
+cpf	VARCHAR(11)	NOT NULL,
+dataDeCadastro	DATETIME DEFAULT GETDATE(),
+ativo TINYINT,
+);
+
+CREATE TABLE endereco (
+id	INT	PRIMARY KEY,
+endereco	VARCHAR	NOT NULL,
+numero	VARCHAR	NOT NULL,
+complemento	VARCHAR	NULL,
+bairro	VARCHAR	NOT NULL,
+cidade	VARCHAR	NOT NULL,
+estado	VARCHAR	NOT NULL,
+pais	VARCHAR	NOT NULL,
+idCliente	INT	NOT NULL,
+ativo	tinyint,
+dataDeCadastro	DATETIME DEFAULT GETDATE(),
+);
+
+CREATE TABLE carrinho (
+id	INT	PRIMARY KEY,
+idCliente	INT	NOT NULL,
+idCurso	INT	NOT NULL,
+quantidade	INT,
+valorTotal	FLOAT,
+dataDeCadastro	DATETIME DEFAULT GETDATE(),
+);
+GO

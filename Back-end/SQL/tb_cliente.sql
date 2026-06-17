@@ -1,0 +1,13 @@
+USE rafael;
+GO
+
+CREATE TABLE tb_cliente (
+idCliente		INT	PRIMARY KEY IDENTITY(1,1),
+nome			VARCHAR(255)	NOT NULL,
+email			VARCHAR(255)	NOT NULL,
+telefone		VARCHAR(11)	NULL,
+cpf				VARCHAR(11)	NOT NULL,
+dataDeCadastro	DATETIME DEFAULT GETDATE(),
+ativo			TINYINT,
+);
+GO
