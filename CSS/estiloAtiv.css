@@ -1,0 +1,15 @@
+@media (max-width:756px) {
+.menu ul{
+display: none;
+}
+.lateral {
+display: none;
+}
+.meio {
+    width: 95%;
+    padding: 10px;
+}
+.topo{
+    text-align: center;
+}
+}
